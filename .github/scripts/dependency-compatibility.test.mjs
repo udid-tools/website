@@ -29,7 +29,7 @@ describe("patched build dependency compatibility", () => {
   });
 
   it("preserves the Sentry bundler's asynchronous glob API and exclusion options", async () => {
-    expect(sentryRequire("glob/package.json").version).toBe("14.0.3");
+    expect(sentryRequire("glob/package.json").version).toBe("14.0.9");
     const matches = await globFiles("**/*.tsx", {
       cwd: directory,
       ignore: ["pages/**"],
@@ -38,7 +38,7 @@ describe("patched build dependency compatibility", () => {
   });
 
   it("resolves root directory patterns through the actual Next lint helper", () => {
-    expect(nextRequire("glob/package.json").version).toBe("14.0.3");
+    expect(nextRequire("glob/package.json").version).toBe("14.0.9");
     const roots = getRootDirs({
       getCwd: () => directory,
       settings: { next: { rootDir: join(directory, "{app,pages}") } },
@@ -49,7 +49,7 @@ describe("patched build dependency compatibility", () => {
   });
 
   it("keeps the TypeScript parser's modern minimatch call and dotfile behavior", () => {
-    expect(parserRequire("minimatch/package.json").version).toBe("11.0.4");
+    expect(parserRequire("minimatch/package.json").version).toBe("11.0.30");
     const { minimatch } = parserRequire("minimatch");
     expect(minimatch(".config.ts", "*.ts", { dot: true })).toBe(true);
     expect(minimatch("nested/config.ts", "*.ts", { dot: true })).toBe(false);
